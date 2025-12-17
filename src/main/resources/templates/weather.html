@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 10px;
+            display: inline-block;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        img {
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🌤 Weather in :</h1>
+
+<div th:each="w : ${weatherList}" class="card">
+    <h3 th:text="${w.city}"></h3>
+    <p>
+        <strong th:text="${w.temperature} + ' °C'"></strong>
+    </p>
+    <img th:src="${w.imageUrl}" alt="weather image">
+</div>
+
+</body>
+</html>
